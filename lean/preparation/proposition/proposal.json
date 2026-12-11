@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple undirected graph, and let $\\alpha\\in[0,1]$. Write $A(G)$ for its adjacency matrix, $D(G)$ for its degree matrix and $L(G)=D(G)-A(G)$ for its Laplacian. Define",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type*) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G$ is a finite simple undirected graph and $\\alpha\\in[0,1]$. There is no connectivity or minimum-degree hypothesis. Eigenvalues and eigenvector coordinates are real. The signed vectors are counted individually, with a prescribed $+1$ and $-1$.",
+      "id": "parameter-interval",
+      "lean_fragment": "    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ),\n    0 ≤ α → α ≤ 1 →\n      Nat.card (keplerClassGraph (keplerClassSetoid G α)).edgeSet =\n        keplerClassPairSum (keplerClassSetoid G α) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple undirected graph, and let $\\alpha\\in[0,1]$. Write $A(G)$ for its adjacency matrix, $D(G)$ for its degree matrix and $L(G)=D(G)-A(G)$ for its Laplacian. Define\n\n$$B_\\alpha(G)=\\alpha A(G)+(1-\\alpha)L(G)=(1-\\alpha)D(G)+(2\\alpha-1)A(G).$$",
+      "id": "b-alpha-matrix",
+      "lean_fragment": "def keplerBAlpha {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : Matrix V V ℝ :=\n  α • G.adjMatrix ℝ + (1 - α) • G.lapMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "How many real eigenvectors of $B_\\alpha(G)$ have exactly one coordinate equal to $1$, exactly one equal to $-1$, and all remaining coordinates equal to $0$? Let $X$ be the set of these vectors, so $x\\in X$ if it has that coordinate pattern and $B_\\alpha(G)x=\\lambda x$ for some $\\lambda\\in\\mathbb R$.",
+      "id": "signed-coordinates",
+      "lean_fragment": "def keplerIsSignedEigenvector {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) (x : V → ℝ) : Prop :=\n  (∃ u v : V, u ≠ v ∧ x u = 1 ∧ x v = -1 ∧ ∀ w, w ≠ u → w ≠ v → x w = 0) ∧\n    ∃ eigenvalue : ℝ, keplerBAlpha G α *ᵥ x = eigenvalue • x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "How many real eigenvectors of $B_\\alpha(G)$ have exactly one coordinate equal to $1$, exactly one equal to $-1$, and all remaining coordinates equal to $0$? Let $X$ be the set of these vectors, so $x\\in X$ if it has that coordinate pattern and $B_\\alpha(G)x=\\lambda x$ for some $\\lambda\\in\\mathbb R$.",
+      "id": "real-eigenvector-equation",
+      "lean_fragment": "def keplerIsSignedEigenvector {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) (x : V → ℝ) : Prop :=\n  (∃ u v : V, u ≠ v ∧ x u = 1 ∧ x v = -1 ∧ ∀ w, w ≠ u → w ≠ v → x w = 0) ∧\n    ∃ eigenvalue : ℝ, keplerBAlpha G α *ᵥ x = eigenvalue • x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Partition $V$ into classes $\\mathcal C_\\alpha(G)$ by the following equivalence relation:\n\n- If $\\alpha=\\tfrac12$, vertices $u,v$ are equivalent when $d_G(u)=d_G(v)$.",
+      "id": "equal-degree-at-half",
+      "lean_fragment": "def keplerClassSetoid {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : Setoid V where\n  r := if α = 1 / 2 then fun u v => G.degree u = G.degree v else keplerTwins G\n  iseqv := by\n    split\n    · exact ⟨fun _ => rfl, Eq.symm, Eq.trans⟩\n    · exact keplerTwinsEquivalence G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $\\alpha\\ne\\tfrac12$, vertices $u,v$ are equivalent when they are twins, meaning $w\\sim_G u\\iff w\\sim_G v$ for every $w\\in V\\setminus\\{u,v\\}$. This includes both adjacent and nonadjacent twin pairs.",
+      "id": "twins-away-from-half",
+      "lean_fragment": "def keplerTwins {V : Type*} (G : SimpleGraph V) (u v : V) : Prop :=\n  ∀ w, w ≠ u → w ≠ v → (G.Adj w u ↔ G.Adj w v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ consist of the unordered pairs of distinct vertices lying in the same class. These pairs represent the admissible unordered supports. Prove the exact counts",
+      "id": "unordered-admissible-support",
+      "lean_fragment": "def keplerClassGraph {V : Type*} (s : Setoid V) : SimpleGraph V where\n  Adj u v := u ≠ v ∧ s.r u v\n  symm := ⟨fun _ _ h => ⟨h.1.symm, s.symm h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ consist of the unordered pairs of distinct vertices lying in the same class. These pairs represent the admissible unordered supports. Prove the exact counts\n\n$$|P|=\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2},\\qquad |X|=2\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2}.$$",
+      "id": "unordered-support-cardinality",
+      "lean_fragment": "abbrev KeplerClass {V : Type*} (s : Setoid V) (q : Quotient s) :=\n  {v : V // Quotient.mk s v = q}\n\nopen Classical in\nnoncomputable def keplerClassPairSum {V : Type*} [Fintype V] (s : Setoid V) : ℕ :=\n  ∑ q : Quotient s, (Nat.card (KeplerClass s q)).choose 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ),\n    0 ≤ α → α ≤ 1 →\n      Nat.card (keplerClassGraph (keplerClassSetoid G α)).edgeSet =\n        keplerClassPairSum (keplerClassSetoid G α) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|P|=\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2},\\qquad |X|=2\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2}.$$\n\nEach such unordered support has two possible orientations, yielding the signed vectors $e_u-e_v$ and $e_v-e_u$, where $e_u$ is the coordinate vector at $u$.",
+      "id": "signed-vector-cardinality-and-orientations",
+      "lean_fragment": "      Nat.card (keplerClassGraph (keplerClassSetoid G α)).edgeSet =\n        keplerClassPairSum (keplerClassSetoid G α) ∧\n      Nat.card {x : V → ℝ // keplerIsSignedEigenvector G α x} =\n        2 * keplerClassPairSum (keplerClassSetoid G α)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b50cd86ec2d828e3d71f1beb265727924bd37df0",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the real matrix and the prescribed signs, then gives the class-binomial sum for unordered supports and twice that sum for signed vectors.",
+      "credit": "Garrett Kepler posed the question in arXiv:2607.25221v1, Remark 4.3. TrureTuring contributors supply the support characterization and both counts in the fixed graphwise_count proof.",
+      "motivation": "Remark 4.3 asks how many of the indicated vectors a given graph has. The vertex partition yields an exact count for each graph and source parameter.",
+      "statement": "Let $G=(V,E)$ be any finite simple undirected graph, and let $\\alpha\\in[0,1]$. Write $A(G)$ for its adjacency matrix, $D(G)$ for its degree matrix and $L(G)=D(G)-A(G)$ for its Laplacian. Define\n\n$$B_\\alpha(G)=\\alpha A(G)+(1-\\alpha)L(G)=(1-\\alpha)D(G)+(2\\alpha-1)A(G).$$\n\nHow many real eigenvectors of $B_\\alpha(G)$ have exactly one coordinate equal to $1$, exactly one equal to $-1$, and all remaining coordinates equal to $0$? Let $X$ be the set of these vectors, so $x\\in X$ if it has that coordinate pattern and $B_\\alpha(G)x=\\lambda x$ for some $\\lambda\\in\\mathbb R$.\n\nPartition $V$ into classes $\\mathcal C_\\alpha(G)$ by the following equivalence relation:\n\n- If $\\alpha=\\tfrac12$, vertices $u,v$ are equivalent when $d_G(u)=d_G(v)$.\n- If $\\alpha\\ne\\tfrac12$, vertices $u,v$ are equivalent when they are twins, meaning $w\\sim_G u\\iff w\\sim_G v$ for every $w\\in V\\setminus\\{u,v\\}$. This includes both adjacent and nonadjacent twin pairs.\n\nLet $P$ consist of the unordered pairs of distinct vertices lying in the same class. These pairs represent the admissible unordered supports. Prove the exact counts\n\n$$|P|=\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2},\\qquad |X|=2\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2}.$$\n\nEach such unordered support has two possible orientations, yielding the signed vectors $e_u-e_v$ and $e_v-e_u$, where $e_u$ is the coordinate vector at $u$.",
+      "title": "Kepler’s Remark 4.3 on counting signed support-two eigenvectors of the Bα matrix"
+    },
+    "zh": {
+      "contribution": "命题固定实矩阵和带符号坐标模式，用等价类二项式和计算无序支撑数，再将该和乘二得到带符号向量数。",
+      "credit": "Garrett Kepler 在 arXiv:2607.25221v1 的注记 4.3 提出逐图问题。TrureTuring 贡献者在固定的 graphwise_count 声明及其辅助引理中给出支撑刻画和两项计数。",
+      "motivation": "注记 4.3 要求计算给定图中这类特征向量的个数。顶点划分给出对原文参数区间内每张图的逐图精确计数。",
+      "statement": "设 $G=(V,E)$ 是任意有限简单无向图，$\\alpha\\in[0,1]$。记 $A(G)$ 为邻接矩阵，$D(G)$ 为度矩阵，$L(G)=D(G)-A(G)$ 为拉普拉斯矩阵，并定义\n\n$$B_\\alpha(G)=\\alpha A(G)+(1-\\alpha)L(G)=(1-\\alpha)D(G)+(2\\alpha-1)A(G).$$\n\n对于给定的图，$B_\\alpha(G)$ 有多少个实特征向量恰有一个坐标为 $1$、恰有一个坐标为 $-1$，其余坐标均为 $0$？记这些向量组成的集合为 $X$，即 $x\\in X$ 当且仅当 $x$ 满足上述坐标条件，且存在 $\\lambda\\in\\mathbb R$ 使 $B_\\alpha(G)x=\\lambda x$。\n\n按照如下等价关系将 $V$ 划分为等价类族 $\\mathcal C_\\alpha(G)$。\n\n- 若 $\\alpha=\\tfrac12$，则顶点 $u,v$ 等价当且仅当 $d_G(u)=d_G(v)$。\n- 若 $\\alpha\\ne\\tfrac12$，则顶点 $u,v$ 等价当且仅当它们是孪生顶点，即对每个 $w\\in V\\setminus\\{u,v\\}$ 都有 $w\\sim_G u\\iff w\\sim_G v$。其中包括相邻及不相邻的孪生顶点对。\n\n设 $P$ 为同一等价类中的不同顶点组成的无序对集合。这些无序对表示允许的无序支撑。证明以下精确计数公式。\n\n$$|P|=\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2},\\qquad |X|=2\\sum_{C\\in\\mathcal C_\\alpha(G)}\\binom{|C|}{2}.$$\n\n每个这样的无序支撑有两种定向，分别给出带符号的向量 $e_u-e_v$ 与 $e_v-e_u$，其中 $e_u$ 表示顶点 $u$ 处的坐标基向量。",
+      "title": "Kepler 注记 4.3：Bα 矩阵的带符号二点支撑特征向量计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071850-15A5-KeplerRemark43SignedSupportTwoEigenvectorCount",
+  "review_scope": {
+    "boundary_cases": "The source includes parameters zero and one. One half gives half the degree matrix. Graphs with fewer than two vertices give zero counts, and both adjacent and nonadjacent twins are included.",
+    "correspondence": {
+      "conclusion": "The support count is the sum of the two-element choices in each class, and the signed eigenvector count is twice that sum.",
+      "correspondence": "The matrix and real equation map to keplerBAlpha and keplerIsSignedEigenvector. Classes map to keplerClassSetoid, unordered pairs to class-graph edges, and the sum to keplerClassPairSum. The target conjoins the two counts.",
+      "definitions": "Page 1 defines the graph conventions, A, D, L and B-alpha. Page 2 gives the expanded matrix formula. The frozen manuscript states the answer using equal-degree classes at one half and twins elsewhere.",
+      "hypotheses": "The finite graph is simple and undirected, and the real parameter ranges over the closed interval. The Lean instances impose finiteness and decidability. Disconnected graphs and isolated vertices are permitted.",
+      "reviewer": "site-review-9sdUoR29M1Vhx5WZRLPsgWT_gTAVzqOFu0SJMb5Rfg8",
+      "scope": "Remark 4.3 asks for the count inside a graph. Theorem 4.1 treats the classification of qualifying graphs and Theorem 4.2 treats labeled graphs. The fixed TrureTuring answer supplies the class formulas.",
+      "source_statement": "Section 4, Remark 4.3, page 8 asks how many vectors with a single 1 and a single −1 and zeros elsewhere a given graph has."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed upstream support characterization identifies the class-graph edges, and graphwise_count supplies the two equalities for the same definitions across all real parameters.",
+    "domains": "The vertex type is arbitrary and finite. The parameter, eigenvalue and coordinates are real. Pair and vector cardinalities and the binomial sum are natural numbers.",
+    "nonvacuity": "Two isolated vertices give one unordered support and two signed eigenvectors at any parameter. The degree branch also admits pairs such as the equal-degree internal vertices of the four-vertex path.",
+    "preparer": "site-publication-b50cd86ec2d828e3d71f1beb265727924bd37df0",
+    "reviewer": "site-review-9sdUoR29M1Vhx5WZRLPsgWT_gTAVzqOFu0SJMb5Rfg8",
+    "source_sha256": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671",
+    "target_digest": "4e2bc92a1fcd2efc4605754585e702d0ca22fdc9d6edd87d796c95641314b6bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Garrett Kepler"
+    ],
+    "locator": "§4, Remark 4.3, printed and PDF p. 8, final two sentences. §1, p. 1, graph conventions and Definition 1.5.",
+    "path": "README.md",
+    "prior_credit": "Garrett Kepler poses the per-graph counting question in Remark 4.3. TrureTuring contributors prove both exact counts in KeplerSupportTwo.graphwise_count at 1161e97e2525bf5f234321685d4420c8c52f30a4, for every real parameter, including the equal-degree case at one half. The private lemmas signedPair_eigen_iff and mem_supportPairs_iff identify the unordered supports with the edges of the class graph.\n\nGarrett Kepler 在注记 4.3 提出逐图计数问题。TrureTuring 贡献者在上述固定提交中的 graphwise_count 定理证明两项精确计数公式，适用于任意实参数，包含参数为二分之一时的同度类情形。私有引理 signedPair_eigen_iff 和 mem_supportPairs_iff 证明无序支撑恰对应于等价类图的边。",
+    "revision": "b50cd86ec2d828e3d71f1beb265727924bd37df0",
+    "sha256": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671"
+  },
+  "source_digest": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671",
+  "sources": {
+    "README.md": {
+      "sha256": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\ndef keplerTwins {V : Type*} (G : SimpleGraph V) (u v : V) : Prop :=\n  ∀ w, w ≠ u → w ≠ v → (G.Adj w u ↔ G.Adj w v)\n\nprivate theorem keplerTwinsEquivalence {V : Type*} (G : SimpleGraph V) : Equivalence (keplerTwins G) where\n  refl _ _ _ _ := Iff.rfl\n  symm huv w hwv hwu := (huv w hwu hwv).symm\n  trans := by\n    intro u v z huv hvz w hwu hwz\n    by_cases hwv : w = v\n    · subst w\n      by_cases huz : u = z\n      · subst z\n        rfl\n      calc\n        G.Adj v u ↔ G.Adj u v := G.adj_comm _ _\n        _ ↔ G.Adj u z := hvz u hwu.symm huz\n        _ ↔ G.Adj z u := G.adj_comm _ _\n        _ ↔ G.Adj z v := huv z (Ne.symm huz) hwz.symm\n        _ ↔ G.Adj v z := G.adj_comm _ _\n    · exact (huv w hwu hwv).trans (hvz w hwv hwz)\n\ndef keplerBAlpha {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : Matrix V V ℝ :=\n  α • G.adjMatrix ℝ + (1 - α) • G.lapMatrix ℝ\n\ndef keplerClassSetoid {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) : Setoid V where\n  r := if α = 1 / 2 then fun u v => G.degree u = G.degree v else keplerTwins G\n  iseqv := by\n    split\n    · exact ⟨fun _ => rfl, Eq.symm, Eq.trans⟩\n    · exact keplerTwinsEquivalence G\n\ndef keplerIsSignedEigenvector {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ) (x : V → ℝ) : Prop :=\n  (∃ u v : V, u ≠ v ∧ x u = 1 ∧ x v = -1 ∧ ∀ w, w ≠ u → w ≠ v → x w = 0) ∧\n    ∃ eigenvalue : ℝ, keplerBAlpha G α *ᵥ x = eigenvalue • x\n\ndef keplerClassGraph {V : Type*} (s : Setoid V) : SimpleGraph V where\n  Adj u v := u ≠ v ∧ s.r u v\n  symm := ⟨fun _ _ h => ⟨h.1.symm, s.symm h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\nabbrev KeplerClass {V : Type*} (s : Setoid V) (q : Quotient s) :=\n  {v : V // Quotient.mk s v = q}\n\nopen Classical in\nnoncomputable def keplerClassPairSum {V : Type*} [Fintype V] (s : Setoid V) : ℕ :=\n  ∑ q : Quotient s, (Nat.card (KeplerClass s q)).choose 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (α : ℝ),\n    0 ≤ α → α ≤ 1 →\n      Nat.card (keplerClassGraph (keplerClassSetoid G α)).edgeSet =\n        keplerClassPairSum (keplerClassSetoid G α) ∧\n      Nat.card {x : V → ℝ // keplerIsSignedEigenvector G α x} =\n        2 * keplerClassPairSum (keplerClassSetoid G α)\n",
+    "state": "preparing",
+    "target_digest": "4e2bc92a1fcd2efc4605754585e702d0ca22fdc9d6edd87d796c95641314b6bd"
+  },
+  "target_id": "proposition"
+}

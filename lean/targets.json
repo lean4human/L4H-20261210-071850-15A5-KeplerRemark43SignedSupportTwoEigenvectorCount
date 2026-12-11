@@ -24,6 +24,30 @@
           "value": "该公式通过顶点划分给出逐图的精确计数，涵盖度矩阵对应的特殊参数，并计入每个支撑上的两个相反带符号向量。"
         }
       },
+      "review": {
+        "boundary_cases": "The source includes parameters zero and one. One half gives half the degree matrix. Graphs with fewer than two vertices give zero counts, and both adjacent and nonadjacent twins are included.",
+        "correspondence": {
+          "conclusion": "The support count is the sum of the two-element choices in each class, and the signed eigenvector count is twice that sum.",
+          "correspondence": "The matrix and real equation map to keplerBAlpha and keplerIsSignedEigenvector. Classes map to keplerClassSetoid, unordered pairs to class-graph edges, and the sum to keplerClassPairSum. The target conjoins the two counts.",
+          "definitions": "Page 1 defines the graph conventions, A, D, L and B-alpha. Page 2 gives the expanded matrix formula. The frozen manuscript states the answer using equal-degree classes at one half and twins elsewhere.",
+          "hypotheses": "The finite graph is simple and undirected, and the real parameter ranges over the closed interval. The Lean instances impose finiteness and decidability. Disconnected graphs and isolated vertices are permitted.",
+          "reviewer": "site-review-9sdUoR29M1Vhx5WZRLPsgWT_gTAVzqOFu0SJMb5Rfg8",
+          "scope": "Remark 4.3 asks for the count inside a graph. Theorem 4.1 treats the classification of qualifying graphs and Theorem 4.2 treats labeled graphs. The fixed TrureTuring answer supplies the class formulas.",
+          "source_statement": "Section 4, Remark 4.3, page 8 asks how many vectors with a single 1 and a single −1 and zeros elsewhere a given graph has."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed upstream support characterization identifies the class-graph edges, and graphwise_count supplies the two equalities for the same definitions across all real parameters.",
+        "domains": "The vertex type is arbitrary and finite. The parameter, eigenvalue and coordinates are real. Pair and vector cardinalities and the binomial sum are natural numbers.",
+        "evidence": {
+          "audit_sha256": "42414164964f308861ce8551d29714d2f26802e2a31f542cfc1b1016e0624443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c9b47f32543fce4171c529d5c0698ad8f9982c234b45c6f12196f7b4051ffb2"
+        },
+        "nonvacuity": "Two isolated vertices give one unordered support and two signed eigenvectors at any parameter. The degree branch also admits pairs such as the equal-degree internal vertices of the four-vertex path.",
+        "preparer": "site-publication-b50cd86ec2d828e3d71f1beb265727924bd37df0",
+        "reviewer": "site-review-9sdUoR29M1Vhx5WZRLPsgWT_gTAVzqOFu0SJMb5Rfg8",
+        "source_sha256": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671",
+        "target_digest": "4e2bc92a1fcd2efc4605754585e702d0ca22fdc9d6edd87d796c95641314b6bd"
+      },
       "source": {
         "authors": [
           "Garrett Kepler"
@@ -34,7 +58,7 @@
         "revision": "b50cd86ec2d828e3d71f1beb265727924bd37df0",
         "sha256": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e2bc92a1fcd2efc4605754585e702d0ca22fdc9d6edd87d796c95641314b6bd"
     }
   }

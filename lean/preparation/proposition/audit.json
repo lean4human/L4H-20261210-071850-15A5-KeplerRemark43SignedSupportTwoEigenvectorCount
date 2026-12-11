@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs and isolated vertices are permitted. Empty and singleton vertex types are included in the Lean domain.",
+      "clause": "graph-domain",
+      "conclusion": "Both cardinality equalities apply to every graph in this domain and every parameter in the source interval.",
+      "definitions": "Mathlib SimpleGraph gives symmetric and irreflexive adjacency, which is the simple undirected edge relation on V.",
+      "dependencies": "The domain uses Mathlib SimpleGraph, Fintype, DecidableEq and DecidableRel for adjacency.",
+      "hypotheses": "Fintype supplies finite vertices, while the decision instances support the finite matrix and degree definitions.",
+      "nonvacuity": "The edgeless graph on two vertices has an admissible support at every parameter, so the cardinalities can be positive.",
+      "quantifiers": "The proposition binds an arbitrary vertex type, its finiteness and decision instances, and every simple graph on that type.",
+      "scope_and_credit": "Kepler sets the graph conventions on page 1 and asks for a count for a given graph in Remark 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes zero, one half and one. The middle value selects the equal-degree branch.",
+      "clause": "parameter-interval",
+      "conclusion": "The two cardinality equalities must hold throughout the source parameter interval.",
+      "definitions": "Membership in the closed interval is expressed by the two inequalities 0 ≤ α and α ≤ 1.",
+      "dependencies": "The range uses the real order. The cited upstream declaration proves the same equalities for every real alpha.",
+      "hypotheses": "Both inequalities are premises for the same real scalar in the count.",
+      "nonvacuity": "There are inputs in both branches, for example one half in the degree branch and zero in the twin branch.",
+      "quantifiers": "After choosing the graph, the proposition quantifies over each real parameter alpha.",
+      "scope_and_credit": "Definition 1.5 supplies the interval in Kepler. The wider scope belongs to the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three source landmarks give L at zero, one half of D at one half, and A at one.",
+      "clause": "b-alpha-matrix",
+      "conclusion": "The primary definition is alpha times A plus one minus alpha times L. Substitution of L = D − A gives the displayed expansion.",
+      "definitions": "Mathlib adjMatrix and lapMatrix represent A and L. The Laplacian is D minus A.",
+      "dependencies": "The expression uses real matrix addition, scalar multiplication and the source relation between D, A and L.",
+      "hypotheses": "Both matrices use real coefficients on the same finite simple graph.",
+      "nonvacuity": "The ordinary Laplacian also defines the matrix for graphs with isolated vertices.",
+      "quantifiers": "A real matrix is defined for each finite graph and real alpha, with its rows and columns indexed by V.",
+      "scope_and_credit": "Kepler gives Definitions 1.1–1.3 and 1.5 on page 1 and the equivalent B-alpha expressions on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fewer than two vertices the signed-vector set is empty because the required distinct witnesses cannot exist.",
+      "clause": "signed-coordinates",
+      "conclusion": "There is a unique positive-one vertex and a unique negative-one vertex, since all other coordinates are zero.",
+      "definitions": "The vector is a real-valued function on V, with value positive one at u, negative one at v and zero elsewhere.",
+      "dependencies": "The coordinate test is the first conjunct of keplerIsSignedEigenvector and uses the real numbers 1, −1 and 0.",
+      "hypotheses": "The two witnesses are distinct, and the zero condition applies at every remaining coordinate.",
+      "nonvacuity": "On two vertices, each of the two ordered choices realizes a distinct vector with the same unordered support.",
+      "quantifiers": "The definition existentially chooses distinct vertices u and v and universally quantifies over every remaining vertex w.",
+      "scope_and_credit": "Remark 4.3 on page 8 gives the three coordinate values with the two nonzero magnitudes fixed at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eigenvalue of zero is permitted. The positive and negative coordinates already guarantee a nonzero vector.",
+      "clause": "real-eigenvector-equation",
+      "conclusion": "Membership in X is the conjunction of the prescribed coordinate pattern and the existence of a real eigenvalue witness.",
+      "definitions": "Matrix.mulVec represents matrix application and scalar multiplication acts on the real-valued function.",
+      "dependencies": "The equation uses keplerBAlpha and the real coordinate function. The fixed upstream predicate has the same expression.",
+      "hypotheses": "The signed coordinate condition and the eigenvector equation must hold for the same vector.",
+      "nonvacuity": "The edgeless graph on two vertices has zero matrix and qualifying signed vectors with eigenvalue zero.",
+      "quantifiers": "Each vector with the prescribed coordinate pattern has its own existential real eigenvalue in the membership predicate.",
+      "scope_and_credit": "The eigenvector equation is on page 1, and the signed vector pattern is in Kepler’s Remark 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree-zero vertices may belong to a common class. One half is exactly the branch point in the source interval.",
+      "clause": "equal-degree-at-half",
+      "conclusion": "Two vertices are in the same class precisely when their degrees agree. The supporting characterization applies to distinct pairs.",
+      "definitions": "The setoid uses equality of natural-valued SimpleGraph degrees, and the quotient indexes the classes.",
+      "dependencies": "Target keplerClassSetoid implements the degree branch. Upstream signedPair_eigen_iff gives the support characterization.",
+      "hypotheses": "The coefficient of adjacency is zero at this parameter, where the matrix is one half of the degree matrix.",
+      "nonvacuity": "The internal vertices of the four-vertex path have equal degrees and differ in adjacency to outside vertices.",
+      "quantifiers": "At alpha equal to one half the equivalence compares the degrees of any two vertices of G.",
+      "scope_and_credit": "Definition 1.5 identifies the degree-matrix parameter. The equal-degree characterization belongs to TrureTuring’s answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a pair with an empty outside set, the adjacency comparison is vacuous. Distinctness is enforced when counting supports.",
+      "clause": "twins-away-from-half",
+      "conclusion": "A pair lies in one class in that branch precisely when its vertices satisfy the twin relation.",
+      "definitions": "Adjacency to u is equivalent to adjacency to v at every outside vertex. Adjacency between u and v is unrestricted.",
+      "dependencies": "The setoid uses keplerTwinsEquivalence, and upstream signedPair_eigen_iff relates the equivalence to the eigenvector condition.",
+      "hypotheses": "The setoid chooses this relation at every parameter different from one half, including both source endpoints.",
+      "nonvacuity": "The leaves of a three-vertex path illustrate nonadjacent twins. The endpoints of a single edge illustrate adjacent twins.",
+      "quantifiers": "For any two vertices, the relation universally compares their adjacencies at each vertex outside the pair.",
+      "scope_and_credit": "Theorem 4.1 discusses outside adjacency on pages 7–8. The classification admitting both adjacency types belongs to the fixed TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton classes contribute no supports. Both original edges and original nonedges may occur inside classes.",
+      "clause": "unordered-admissible-support",
+      "conclusion": "Upstream mem_supportPairs_iff identifies the edge set in both directions with the admissible unordered supports.",
+      "definitions": "The symmetric class graph joins distinct setoid-related vertices, and its edgeSet uses unordered pairs.",
+      "dependencies": "The first conjunct takes the cardinality of the class edgeSet, and the fixed support characterization supplies its mathematical interpretation.",
+      "hypotheses": "The graph and parameter select the setoid. Each support has two distinct vertices in one class.",
+      "nonvacuity": "The class graph of two isolated vertices has one edge since the vertices have equal degree and are twins.",
+      "quantifiers": "The set includes each unordered pair of different vertices in a common class.",
+      "scope_and_credit": "Kepler asks for the signed-vector count. The unordered support set and its count accompany the fixed TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty quotient yields zero and a class of size one has binomial contribution zero.",
+      "clause": "unordered-support-cardinality",
+      "conclusion": "The first conjunct equates the number of unordered supports with the sum of the two-element choices in each class.",
+      "definitions": "A class is the subtype of vertices mapping to its quotient element. Nat.card and Nat.choose express its binomial count.",
+      "dependencies": "The relevant target definitions are keplerClassGraph, KeplerClass and keplerClassPairSum. Upstream graphwise_count supplies this first equality.",
+      "hypotheses": "Only pairs of distinct vertices in a common class contribute. Finiteness of V makes the classes and supports finite.",
+      "nonvacuity": "A class of size two contributes one unordered pair and has binomial contribution one.",
+      "quantifiers": "The first equality fixes the graph and parameter and sums the support contributions over every quotient class.",
+      "scope_and_credit": "The class-sum identity gives the TrureTuring support count accompanying Kepler’s Remark 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero supports yield zero vectors. Reversing distinct vertices exchanges the two nonzero signed coordinates.",
+      "clause": "signed-vector-cardinality-and-orientations",
+      "conclusion": "The signed-vector cardinality is twice the same binomial sum used in the support count.",
+      "definitions": "The subtype contains individual real-valued functions. Their positive coordinates distinguish the two orientations.",
+      "dependencies": "Upstream directedRealization uses the two darts of each edge, and graphwise_count gives the equality for the signed subtype.",
+      "hypotheses": "The support vertices are distinct, and each orientation satisfies the eigenvector condition when one orientation does.",
+      "nonvacuity": "Two isolated vertices give one support and two distinct qualifying vectors, illustrating the factor of two.",
+      "quantifiers": "The second equality counts all signed vectors for the fixed graph and parameter, with two orientations per support.",
+      "scope_and_credit": "Kepler supplies the signed-vector pattern. TrureTuring supplies the exact class sum and the orientation correspondence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c9b47f32543fce4171c529d5c0698ad8f9982c234b45c6f12196f7b4051ffb2",
+  "repository": "lean4human/L4H-20261210-071850-15A5-KeplerRemark43SignedSupportTwoEigenvectorCount",
+  "reviewer_operation": "site-review-9sdUoR29M1Vhx5WZRLPsgWT_gTAVzqOFu0SJMb5Rfg8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kepler’s Remark 4.3 on page 8 asks for the number of signed support-two eigenvectors in a fixed graph. Page 1 gives the graph conventions, the real-vector eigenvalue equation, Definitions 1.1–1.3 and 1.5 and the closed parameter interval. Page 2 supplies the equivalent matrix expansion. The frozen manuscript makes the count explicit using two orientations of each admissible support. The clause audit accounts for the graph, interval, matrix, signs, equation, both class relations, the support set and both cardinality equalities. The fixed TrureTuring characterization identifies the supports in both directions and graphwise_count proves both exact equalities.",
+  "source_digest": "584a0431f6f37ae9378d976288989402a0d0b6add4bf76caf7364c8d09733671",
+  "target_id": "proposition"
+}
